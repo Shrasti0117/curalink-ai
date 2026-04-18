@@ -25,6 +25,10 @@ app.get('/health', (req, res) => {
   });
 });
 
+app.get('/', (req, res) => {
+  res.send('Backend is running 🚀');
+});
+
 app.use('/api/chat', chatRoutes);
 
 app.use((req, res) => {
