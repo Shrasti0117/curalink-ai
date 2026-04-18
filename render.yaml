@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: curalink-ai-backend
+    runtime: node
+    rootDir: backened
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ENABLE_QUERY_UNDERSTANDING_LLM
+        value: false
+      - key: ENABLE_LLM_REASONING
+        value: true
+      - key: REQUEST_TIMEOUT_MS
+        value: 12000
+      - key: QUERY_UNDERSTANDING_TIMEOUT_MS
+        value: 20000
+      - key: REASONING_TIMEOUT_MS
+        value: 25000
+      - key: LLM_MAX_PREDICT
+        value: 180
+      - key: MAX_PROMPT_RESEARCH_ITEMS
+        value: 3
+      - key: MAX_PROMPT_TRIAL_ITEMS
+        value: 3
+      - key: MAX_RESEARCH_RESULTS
+        value: 6
+      - key: MAX_PUBMED_RESULTS
+        value: 20
+      - key: MAX_OPENALEX_RESULTS
+        value: 20
+      - key: MAX_TRIAL_RESULTS
+        value: 10
+      # Set in Render Dashboard as secret values:
+      # - MONGODB_URI
+      # - OLLAMA_HOST (if ENABLE_LLM_REASONING=true)
+      # - OLLAMA_MODEL (optional)
