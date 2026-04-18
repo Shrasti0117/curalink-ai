@@ -1,0 +1,15 @@
+{
+  "name": "curalink-ai-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "install:all": "npm install --prefix backened && npm install --prefix frontened/curalink-ai",
+    "dev": "concurrently -n backend,frontend -c green,blue \"npm run dev --prefix backened\" \"npm run dev --prefix frontened/curalink-ai\"",
+    "start": "concurrently -n backend,frontend -c green,blue \"npm run start --prefix backened\" \"npm run dev --prefix frontened/curalink-ai\"",
+    "backend": "npm run dev --prefix backened",
+    "frontend": "npm run dev --prefix frontened/curalink-ai"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

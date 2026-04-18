@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+backened/node_modules/
+frontened/curalink-ai/node_modules/
+
+# Build outputs
+backened/dist/
+frontened/curalink-ai/dist/
+frontened/curalink-ai/dist-ssr/
+
+# Environment files
+.env
+*.env
+!.env.example
+backened/.env
+frontened/curalink-ai/.env
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
